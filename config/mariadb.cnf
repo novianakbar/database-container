@@ -1,0 +1,40 @@
+# MariaDB Security Configuration
+
+[mysqld]
+# Network and Security Settings
+bind-address = 0.0.0.0
+skip-name-resolve
+secure-file-priv = /var/lib/mysql-files/
+
+# Authentication
+default-authentication-plugin = mysql_native_password
+
+# Connection Limits
+max_connections = 500
+max_user_connections = 450
+
+# Query and Connection Timeouts
+wait_timeout = 600
+interactive_timeout = 600
+connect_timeout = 10
+
+# Security Settings
+local-infile = 0
+skip-show-database
+
+# Performance Settings
+innodb_buffer_pool_size = 512M
+innodb_log_file_size = 128M
+query_cache_type = 1
+query_cache_size = 64M
+
+# Logging
+log_error = /var/log/mysql/error.log
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 2
+
+# Binary Logging (for replication)
+log_bin = /var/log/mysql/mysql-bin.log
+expire_logs_days = 7
+max_binlog_size = 100M

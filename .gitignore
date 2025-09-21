@@ -1,0 +1,54 @@
+# .gitignore for Database Stack
+
+# Environment files
+.env
+
+# Data directories (persistent storage)
+data/mariadb/*
+data/postgresql/*
+data/redis/*
+data/qdrant/*
+
+# Keep data directories but ignore contents
+!data/mariadb/.gitkeep
+!data/postgresql/.gitkeep
+!data/redis/.gitkeep
+!data/qdrant/.gitkeep
+
+# Backup files
+backups/
+*.sql
+*.dump
+*.backup
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker override files
+docker-compose.override.yml
+
+# SSL certificates
+*.pem
+*.crt
+*.key
